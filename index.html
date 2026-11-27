@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recurring Issues for Jira — Docs &amp; FAQ</title>
+<meta name="description" content="Create Jira issues on a schedule: daily, weekly, monthly or yearly, with sub-tasks, correct timezones, and no Jira Automation rule runs used.">
+<style>
+  :root { --fg:#172b4d; --muted:#5e6c84; --bg:#fff; --accent:#0c66e4; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#dee4ea; --muted:#9fadbc; --bg:#1d2125; --accent:#579dff; } }
+  body { font: 16px/1.6 system-ui, sans-serif; color:var(--fg); background:var(--bg); max-width:720px; margin:0 auto; padding:24px 16px; }
+  h1 { font-size:1.8rem; } h2 { margin-top:2rem; } a { color:var(--accent); } .muted { color:var(--muted); }
+</style>
+</head>
+<body>
+<h1>Recurring Issues for Jira</h1>
+<p>Create Jira issues automatically on a schedule. Pick any existing issue, choose <em>••• → Make recurring</em>, and set when it should repeat.</p>
+
+<h2>How to create a recurring issue in Jira</h2>
+<ol>
+  <li>Open the issue you want to repeat. Its fields and sub-tasks become the template.</li>
+  <li>Choose <strong>••• → Make recurring</strong>.</li>
+  <li>Pick daily, weekly, monthly (a day, “2nd Tuesday” or the last day) or yearly, a time and a timezone.</li>
+  <li>Manage every schedule from the project sidebar: <strong>Recurring issues</strong>.</li>
+</ol>
+
+<h2>FAQ</h2>
+<h3>Does it use my Jira Automation rule runs?</h3>
+<p>No. Schedules run inside the app, so they don't count against Jira Automation's monthly execution limit.</p>
+<h3>Which fields are copied?</h3>
+<p>Summary, description, issue type, assignee, priority, labels, components and one level of sub-tasks. Put <code>{{date}}</code> in the summary to add the date, e.g. “Weekly report – {{date}}”. You can also set a due date a number of days after creation. Custom fields are coming soon.</p>
+<h3>What time are issues created?</h3>
+<p>Within an hour after the time you choose, in the timezone you choose (a 09:00 schedule creates its issue between 09:00 and 10:00). Daylight-saving changes are handled; you get exactly one issue per scheduled day.</p>
+<h3>What does “skip weekends” do?</h3>
+<p>Daily and weekly schedules skip Saturdays and Sundays. Monthly and yearly schedules move to the following Monday.</p>
+<h3>What if Jira was unavailable when an issue was due?</h3>
+<p>The app creates the most recent missed issue once, and never duplicates. Each schedule's <em>History</em> shows every run and any error.</p>
+<h3>Who can create schedules?</h3>
+<p>Anyone with Create Issue permission in the project.</p>
+<h3>How much does it cost?</h3>
+<p>Free for up to 10 users. Above that, priced per user through the Atlassian Marketplace.</p>
+
+<h2 id="privacy">Privacy policy</h2>
+<p>The app stores only schedule settings and run history (times, statuses, created issue keys and error messages) in Atlassian's Forge storage for your site. The only personal data it keeps is the Atlassian account ID of the person who created each schedule, used to set them as the reporter of the issues it creates. It runs on Atlassian's infrastructure and sends no data to any other server. We do not collect analytics, and we never see or sell your Jira data. Uninstalling the app removes its stored data per Atlassian's Forge data retention. Questions about your data: email us at the address below.</p>
+
+<h2 id="support">Support</h2>
+<p>Email <a href="mailto:toantranct94@gmail.com">toantranct94@gmail.com</a>. We reply within one business day.</p>
+<p class="muted">© 2026</p>
+</body>
+</html>
