@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Epic &amp; Issue Tree Templates for Jira — Docs &amp; FAQ</title>
+<meta name="description" content="Save any Jira epic with its stories, sub-tasks and links as a template, and create a fresh copy in any project in the right order.">
+<style>
+  :root { --fg:#172b4d; --muted:#5e6c84; --bg:#fff; --accent:#0c66e4; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#dee4ea; --muted:#9fadbc; --bg:#1d2125; --accent:#579dff; } }
+  body { font: 16px/1.6 system-ui, sans-serif; color:var(--fg); background:var(--bg); max-width:720px; margin:0 auto; padding:24px 16px; }
+  h1 { font-size:1.8rem; } h2 { margin-top:2rem; } a { color:var(--accent); } .muted { color:var(--muted); }
+</style>
+</head>
+<body>
+<h1>Epic &amp; Issue Tree Templates for Jira</h1>
+<p>Save an epic (or any issue) with its child issues, sub-tasks and links as a template, then create a fresh copy of the whole tree in any project.</p>
+
+<h2>How to create an epic template in Jira</h2>
+<ol>
+  <li>Open an epic or issue that has children. Choose <strong>••• → Save as template</strong>. The app shows how many issues it found; name the template and save.</li>
+  <li>Open the project's <strong>Templates</strong> page (company-managed: <em>More → Templates</em>; team-managed: <em>+ → Apps → Templates → Add to navigation</em>, once).</li>
+  <li>Click <strong>Edit</strong> to reorder, rename or remove items, change descriptions, assignees and due-date offsets, or add variables like <code>{{client}}</code>.</li>
+  <li>Click <strong>Create</strong>, fill in the variables and an anchor date, answer any required fields, and create.</li>
+</ol>
+
+<h2>FAQ</h2>
+<h3>Do I need a separate templates project?</h3>
+<p>No. Templates are stored by the app as snapshots. Editing or deleting the original epic doesn't change the template; use <em>Re-save from source</em> when you want to refresh it.</p>
+<h3>What gets copied?</h3>
+<p>Summary, description, issue type, priority, labels, components, assignee (as saved, unassigned, or the person creating), due dates relative to the anchor date, child issues and sub-tasks, and links between issues inside the tree. Custom fields are coming soon; required ones are asked for when you create.</p>
+<h3>Will the children be in the right order?</h3>
+<p>Yes. Issues are created in template order, so they appear in that order on the backlog and board.</p>
+<h3>Can I create into a different project?</h3>
+<p>Yes, into any project where you can create issues. Issue types are matched by name, or by level when there is only one choice (for example "Sub-task" vs "Subtask"). Before anything is created, a check lists anything that will be skipped and anything it needs from you.</p>
+<h3>What happens with very large templates or if I close the tab?</h3>
+<p>Templates can have up to 300 issues. They're created in steps with a progress bar. If you close the tab, open <em>Recent runs</em> and click <em>Continue</em>. Nothing is ever created twice; if some issues fail, the result says exactly which, and <em>Retry</em> creates the rest.</p>
+<h3>Who can see a template?</h3>
+<p>Anyone who can browse every project the template's issues came from.</p>
+<h3>How much does it cost?</h3>
+<p>Free for up to 10 users. Above that, priced per user through the Atlassian Marketplace.</p>
+
+<h2 id="privacy">Privacy policy</h2>
+<p>The app stores templates (copies of the issue fields listed above, including the Atlassian account IDs of saved assignees) and the history of create runs (times, statuses, created issue keys, error messages and the account ID of the person who ran them) in Atlassian's Forge storage for your site. It runs on Atlassian's infrastructure and sends no data to any other server. We do not collect analytics, and we never see or sell your Jira data. Uninstalling the app removes its stored data per Atlassian's Forge data retention. Questions about your data: email us at the address below.</p>
+
+<h2 id="terms">Terms of service</h2>
+<p class="muted">Last updated 30 November 2026.</p>
+<p>These terms apply when you install or use Epic &amp; Issue Tree Templates for Jira (“the app”), provided by Tidy Tools Studio (“we”). By installing the app you agree to them.</p>
+<h3>Licence and billing</h3>
+<p>We grant your organisation a non-exclusive, non-transferable right to use the app on the Jira Cloud sites where it is installed, for as long as your subscription is active. The app is sold through the Atlassian Marketplace: pricing, billing, trials, refunds and renewals are handled by Atlassian under the Atlassian Marketplace terms.</p>
+<h3>Your data</h3>
+<p>Your Jira content and templates remain yours. The app stores and processes data only as described in the privacy policy above and only to provide the app.</p>
+<h3>Acceptable use</h3>
+<p>Don't use the app to break the law, to break Atlassian's terms, to overload Jira or our app on purpose, or to try to access data you are not allowed to see.</p>
+<h3>Availability and changes</h3>
+<p>The app runs on Atlassian's Forge platform, so its availability depends on Atlassian's services. We may update the app to fix problems or add features. If we stop offering the app, we will give at least 90 days' notice by email or on this page where we can.</p>
+<h3>Warranty and liability</h3>
+<p>The app is provided “as is”, without warranties of any kind, to the extent the law allows. Check that issues are created as you expect. To the extent the law allows, we are not liable for indirect or consequential losses, and our total liability for any claim is limited to the amount you paid for the app in the 12 months before the claim.</p>
+<h3>Ending use</h3>
+<p>You can stop using the app at any time by uninstalling it. We may suspend access if these terms are seriously broken. Sections on data, warranty and liability continue after the terms end.</p>
+<h3>Changes to these terms</h3>
+<p>We may update these terms; the date above shows the latest version. Continuing to use the app after a change means you accept the updated terms. Questions: email us at the address below.</p>
+
+<h2 id="support">Support</h2>
+<p>Email <a href="mailto:toantranct94@gmail.com">toantranct94@gmail.com</a>. We reply within one business day.</p>
+<p class="muted">© 2026 Tidy Tools Studio</p>
+</body>
+</html>
