@@ -23,6 +23,26 @@
 </ul>
 <h2>Reporting a vulnerability</h2>
 <p>Email <a href="mailto:toantranct94@gmail.com">toantranct94@gmail.com</a> with "Security" in the subject. We acknowledge reports within one business day and keep you updated until the issue is fixed. Please don't disclose the issue publicly until a fix is released.</p>
+<h2>Vulnerability fix timeframes</h2>
+<p>Confirmed vulnerabilities are fixed within Atlassian's Marketplace security bug fix policy, measured from report or triage:</p>
+<ul>
+  <li><strong>Critical</strong> (CVSS 9.0+): within 10 days</li>
+  <li><strong>High</strong> (CVSS 7.0–8.9): within 4 weeks</li>
+  <li><strong>Medium</strong> (CVSS 4.0–6.9): within 12 weeks</li>
+  <li><strong>Low</strong> (below 4.0): within 25 weeks</li>
+</ul>
+<p>Dependencies are scanned with <code>npm audit</code> before every release, and vulnerable packages are patched or overridden.</p>
+<h2>Incident response plan</h2>
+<p>A security incident is any actual or suspected unauthorized access to, use, disclosure, change or loss of customer data, or a compromise of an app. When one is detected or reported:</p>
+<ol>
+  <li><strong>Investigate:</strong> confirm the incident and assess its scope (affected sites, data types, time window) using Forge logs and the source history.</li>
+  <li><strong>Notify Atlassian</strong> within 24 hours by raising a P1 security incident ticket in the Atlassian Ecosystem service desk, and send updates at least every 6 hours while containment is in progress.</li>
+  <li><strong>Contain:</strong> stop the cause, for example by deploying a fix, disabling the affected feature or scheduled trigger, or asking Atlassian to delist the app temporarily.</li>
+  <li><strong>Remediate:</strong> fix the root cause, release the fix through Forge, and verify it.</li>
+  <li><strong>Notify customers:</strong> tell affected customers, where possible within 72 hours of identifying the incident, using Atlassian's incident and vulnerability notification templates. Include what happened, what data was involved, and what we did about it.</li>
+  <li><strong>Review:</strong> after resolution, check for remaining signs of compromise, record the root cause and lessons learned, and update this plan and our logging. Share the findings on the Atlassian incident ticket.</li>
+</ol>
+<p>Source code is kept in version control so any release can be rolled back. This plan is reviewed at least once a year.</p>
 <p><a href="/tidy-tools/support/">Support</a></p>
 <p class="muted">© 2026 Tidy Tools Studio</p>
 </body>
