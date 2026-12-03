@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Approve &amp; Lock Pages for Confluence — Docs &amp; FAQ</title>
+<meta name="description" content="Ask people or a group to approve a Confluence page. Approved pages lock so only approvers can edit, and later edits show as changed since approval.">
+<style>
+  :root { --fg:#172b4d; --muted:#5e6c84; --bg:#fff; --accent:#0c66e4; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#dee4ea; --muted:#9fadbc; --bg:#1d2125; --accent:#579dff; } }
+  body { font: 16px/1.6 system-ui, sans-serif; color:var(--fg); background:var(--bg); max-width:720px; margin:0 auto; padding:24px 16px; }
+  h1 { font-size:1.8rem; } h2 { margin-top:2rem; } a { color:var(--accent); } .muted { color:var(--muted); }
+</style>
+</head>
+<body>
+<p class="muted"><a href="/tidy-tools/page-approvals/">Docs &amp; FAQ</a> · <a href="/tidy-tools/page-approvals/privacy/">Privacy</a> · <a href="/tidy-tools/page-approvals/terms/">Terms</a></p>
+<h1>Approve &amp; Lock Pages for Confluence</h1>
+<p>Ask named people or a group to approve a Confluence page. Approvers approve or reject with a comment. Once approved, the page is locked so only the approvers and the requester can edit it, and any later edit shows as “Changed since approval”. Works on every Confluence Cloud plan.</p>
+
+<h2>How to get a page approved in Confluence</h2>
+<ol>
+  <li>Open the page and click <strong>Approval</strong> in the byline under the title (or <strong>••• → Approval</strong>).</li>
+  <li>Click <strong>Request approval</strong>. Pick approvers, an approver group, or both. Choose <em>All approvers must approve</em> or <em>Any one approver is enough</em>, and add an optional due date and message. Leave <em>Lock page when approved</em> on to lock the page once it's approved.</li>
+  <li>The app posts a page comment that @mentions the approvers, so Confluence notifies them. A banner on the page shows the request is pending.</li>
+  <li>Approvers open <strong>Approval</strong> and click <strong>Approve</strong>, or <strong>Reject</strong> with a comment.</li>
+  <li>When the request is approved, the byline shows <em>Approved v12</em> and the page is locked.</li>
+</ol>
+
+<h2>See every approval in a space</h2>
+<p>Open the space and choose <strong>Apps → Page approvals</strong> in the space sidebar. The list shows each page with an approval, its live status, the requester, the approvers and the last activity. Filter by pending, approved, changed since approval, rejected or locked. <strong>Export audit CSV</strong> gives one row per event (request, decision, edit after approval, lock, unlock, cancellation) with the page, the person, the page version, the time and the comment. Copy the text into a <code>.csv</code> file.</p>
+
+<h2>FAQ</h2>
+<h3>What happens if someone edits an approved page?</h3>
+<p>The approval stays tied to the version that was approved. The byline, banner and dashboard show “Changed since approval (v12 → v14)”, and the edit is recorded in the history. To approve the new version, unlock the page if it's locked and request a new approval.</p>
+<h3>Who can edit a locked page?</h3>
+<p>The approvers, the requester and the app. The app adds them to the page's edit restriction when the request is approved. Who can view the page doesn't change. If the page already had an edit restriction, the app adds to it and never removes anyone who was there before.</p>
+<h3>How do I unlock a page?</h3>
+<p>The requester, any approver or a space admin can open <strong>Approval</strong> and click <strong>Unlock page</strong>. The app removes only the restriction entries it added.</p>
+<h3>The page was approved but not locked. What now?</h3>
+<p>If the lock couldn't be set (for example, Confluence refused the change), the panel says so and offers <strong>Lock now</strong> to the requester, the approvers and space admins. It's offered only while the approved version is still the current one.</p>
+<h3>Can I cancel a request?</h3>
+<p>Yes. The requester or a space admin can click <strong>Cancel request</strong> while it is pending. The page goes back to “Not requested” and the cancellation is kept in the history.</p>
+<h3>Can I approve my own request?</h3>
+<p>No. The requester can't be an approver, even through the approver group.</p>
+<h3>Does the approver group need to be fixed when I request?</h3>
+<p>No. Membership is checked when someone decides, so people added to the group later can approve. Groups can't be @mentioned, so group members aren't notified by the page comment: let them know yourself.</p>
+<h3>The approver picker shows no one. Why?</h3>
+<p>Your site hides users from you. The picker lists the same people Confluence's own user search does, so it comes from the site's user visibility settings (the "Browse users" permission and profile visibility), not from the app. Ask a site admin to check them, or pick an approver group instead.</p>
+<h3>Who can see the dashboard and the audit export?</h3>
+<p>Anyone who can view the space, but each person only sees the pages they are allowed to view.</p>
+<h3>Does it work with blog posts or whiteboards?</h3>
+<p>Not yet: pages only.</p>
+<h3>How much does it cost?</h3>
+<p>Free for up to 10 users. Above that, $0.60 per user per month with Atlassian's standard tiers, billed through the Atlassian Marketplace. If the license lapses, nothing is locked in: pages can still be unlocked and requests cancelled.</p>
+
+<h2 id="support">Support</h2>
+<p>Email <a href="mailto:toantranct94@gmail.com">toantranct94@gmail.com</a>. We reply within one business day.</p>
+<p class="muted">© 2026 Tidy Tools Studio</p>
+</body>
+</html>
