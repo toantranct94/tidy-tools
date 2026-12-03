@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to clone an epic with all its stories in Jira Cloud</title>
+<meta name="description" content="Jira Cloud clones only the epic, not its stories and sub-tasks. Three workarounds: Jira Automation, CSV import, or a template app.">
+<style>
+  :root { --fg:#172b4d; --muted:#5e6c84; --bg:#fff; --accent:#0c66e4; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#dee4ea; --muted:#9fadbc; --bg:#1d2125; --accent:#579dff; } }
+  body { font: 16px/1.6 system-ui, sans-serif; color:var(--fg); background:var(--bg); max-width:720px; margin:0 auto; padding:24px 16px; }
+  h1 { font-size:1.8rem; } h2 { margin-top:2rem; } a { color:var(--accent); } .muted { color:var(--muted); } code { font-size:.9em; }
+  table { border-collapse:collapse; width:100%; } td, th { border-bottom:1px solid var(--muted); padding:6px 8px; text-align:left; vertical-align:top; }
+</style>
+</head>
+<body>
+<h1>How to clone an epic with all its stories in Jira Cloud</h1>
+<p>In Jira Cloud, <strong>••• → Clone</strong> on an epic copies the epic only. Its stories and sub-tasks stay behind. If you rebuild the same epic for every client, release or audit, here are three ways to copy the whole tree.</p>
+
+<h2>Option 1: Jira Automation</h2>
+<ol>
+  <li>Create a rule with a <strong>Manual trigger</strong> (run from the issue).</li>
+  <li>Action: <strong>Clone issue</strong> to copy the epic.</li>
+  <li>Add a <strong>Branch rule / related issues</strong> for the epic's child issues. Inside it, clone each child and set its parent to the new epic. Save the new epic's key with <strong>Create variable</strong> (<code>{{createdIssue.key}}</code>) before the branch, so the branch can use it.</li>
+  <li>Sub-tasks need another level of branching.</li>
+</ol>
+<p><strong>Watch out for:</strong></p>
+<ul>
+  <li>Branches run in parallel, so children can be created out of order.</li>
+  <li>Links between children ("blocks", "relates to") are not recreated.</li>
+  <li>Large trees can hit automation limits.</li>
+  <li>The source epic is the template, so someone editing it changes the next copy.</li>
+</ul>
+
+<h2>Option 2: CSV import</h2>
+<p>Export the tree once and keep it as a CSV file. Use columns for summary, issue type and parent, giving the epic and stories temporary IDs and setting each child's parent to those IDs. Import it with <strong>External system import → CSV</strong> whenever you need a new copy. This is reliable for a fixed tree but needs admin rights, and editing the template means editing a spreadsheet.</p>
+
+<h2>Option 3: a template app</h2>
+<p>A template app keeps the tree as a saved template and recreates it in one step. Look for:</p>
+<ul>
+  <li>children created in the template's order;</li>
+  <li>links inside the tree recreated;</li>
+  <li>due dates shifted from a start date;</li>
+  <li>variables such as <code>{{client}}</code>;</li>
+  <li>a check that the target project has the right issue types and required fields.</li>
+</ul>
+<p>We make <a href="/tidy-tools/issue-templates/">Epic &amp; Issue Tree Templates for Jira</a>. On any epic, choose <em>••• → Save as template</em>, then create a fresh copy in any project. It handles up to 300 issues and is free for up to 10 users.</p>
+<p><a href="/tidy-tools/">Recurring Issues docs</a> · <a href="/tidy-tools/issue-templates/">Issue Templates docs</a> · <a href="/tidy-tools/support/">Support</a></p>
+<p class="muted">© 2026 Tidy Tools Studio</p>
+</body>
+</html>
