@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to create recurring issues in Jira Cloud</title>
+<meta name="description" content="Three ways to create Jira issues on a schedule: Jira Automation with a cron expression, a scheduled rule for sub-tasks, or a recurring-issues app. When each one fits.">
+<style>
+  :root { --fg:#172b4d; --muted:#5e6c84; --bg:#fff; --accent:#0c66e4; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#dee4ea; --muted:#9fadbc; --bg:#1d2125; --accent:#579dff; } }
+  body { font: 16px/1.6 system-ui, sans-serif; color:var(--fg); background:var(--bg); max-width:720px; margin:0 auto; padding:24px 16px; }
+  h1 { font-size:1.8rem; } h2 { margin-top:2rem; } a { color:var(--accent); } .muted { color:var(--muted); } code { font-size:.9em; }
+  table { border-collapse:collapse; width:100%; } td, th { border-bottom:1px solid var(--muted); padding:6px 8px; text-align:left; vertical-align:top; }
+</style>
+</head>
+<body>
+<h1>How to create recurring issues in Jira Cloud</h1>
+<p>Jira Cloud has no "repeat" option on an issue. To get the same issue every week or month, use Jira Automation or an app. This guide covers both and when each fits.</p>
+
+<h2>Option 1: Jira Automation (built in)</h2>
+<ol>
+  <li>Go to <strong>Project settings → Automation → Create rule</strong>.</li>
+  <li>Trigger: <strong>Scheduled</strong>. Choose <em>Cron expression</em> for calendar dates. For example, <code>0 0 9 1 * ?</code> runs at 09:00 on the 1st of every month. A fixed rate such as "every 30 days" drifts away from the 1st.</li>
+  <li>Turn off "Run a JQL search" unless the rule needs existing issues.</li>
+  <li>Action: <strong>Create issue</strong>. Set the summary, for example <code>Monthly report – {{now.format("MMM yyyy")}}</code>.</li>
+  <li>For sub-tasks, add a <strong>Create sub-tasks</strong> action after it.</li>
+</ol>
+<p><strong>Watch out for:</strong></p>
+<ul>
+  <li>Every scheduled run counts toward your plan's monthly automation limit.</li>
+  <li>Cron times are set in the rule's timezone. Check that daylight-saving changes give you the time you expect.</li>
+  <li>Patterns such as "2nd Tuesday" or "last working day" need cron syntax or extra conditions.</li>
+  <li>The template lives inside the rule, not in an issue, so updating it means editing the rule.</li>
+</ul>
+<p>See Atlassian's <a href="https://support.atlassian.com/cloud-automation/docs/automation-service-limits/">automation service limits</a>.</p>
+
+<h2>Option 2: an app</h2>
+<p>A recurring-issues app is worth it when you have many schedules, non-technical people create them, or you are close to your automation limit. Look for:</p>
+<ul>
+  <li>a plain schedule picker (no cron);</li>
+  <li>correct timezones and daylight saving;</li>
+  <li>sub-tasks copied with the issue;</li>
+  <li>no duplicates if Jira was briefly unavailable;</li>
+  <li>a run history, so you can see what was created and when.</li>
+</ul>
+<p>We make <a href="/tidy-tools/">Recurring Issues &amp; Schedules for Jira</a>. You open any issue and choose <em>••• → Make recurring</em>. It's free for up to 10 users and doesn't use your automation runs.</p>
+
+<h2>Which to choose</h2>
+<table>
+  <tr><th>Situation</th><th>Use</th></tr>
+  <tr><td>A few simple schedules, an admin comfortable with cron</td><td>Jira Automation</td></tr>
+  <tr><td>Many schedules, or people without automation rights create them</td><td>An app</td></tr>
+  <tr><td>Near your monthly automation limit</td><td>An app</td></tr>
+  <tr><td>"2nd Tuesday", "last day of month", skip weekends</td><td>Either, but an app is simpler</td></tr>
+</table>
+<p><a href="/tidy-tools/">Recurring Issues docs</a> · <a href="/tidy-tools/issue-templates/">Issue Templates docs</a> · <a href="/tidy-tools/support/">Support</a></p>
+<p class="muted">© 2026 Tidy Tools Studio</p>
+</body>
+</html>
